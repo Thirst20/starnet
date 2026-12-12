@@ -1,0 +1,16 @@
+"GOOD LUCK" - voiceover script (59 s, narrator voice: vidIQ "Liam"). Start time of each line in the video:
+
+0:00  Everyone here is born with a luck level: lucky, normal, or unlucky.
+0:05  You can see it glowing above their heads. Mine was grey. Unlucky.
+0:10  Only Mia ever stood next to me. Every morning at the gate, she'd high-five me and say, good luck!
+0:16  Then one Monday, our high-five lasted a little too long, and I aced a test I never studied for.
+0:22  I figured it out. Her luck was rubbing off on me.
+0:26  So I held on longer. Every day. I won raffles. I found money. And Mia started tripping.
+0:34  Her umbrella snapped. Her lunch hit the floor. Her glow turned grey.
+0:39  Then came the Golden Draw, the prize that picks your whole future. I held her hand. My number came up.
+0:46  Mia looked at me. You knew, she whispered.
+0:50  I walked up, tore my ticket in half, and held her hand until her glow came back.
+0:55  She smiled. I didn't say good luck. She didn't need it anymore.
+
+Generated audio (on vidIQ's servers, not downloaded): https://assets.vidiq.com/voiceovers/05f49f9b-4bdd-4571-adfe-700f630c69ff/3aada545-5ffb-4c6e-8db8-d0aee4e8265c.mp3
+Mix it in: bash add_voice.sh voice.mp3

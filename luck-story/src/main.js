@@ -396,7 +396,7 @@ function world(t) {
     place(M, gx, -1.1, 0, PI / 2 * .55, true); place(N, gx, 1.1, 0, -PI / 2 * .55, true);
     pose(M, { face: t > 46.8 ? 'angry' : 'shock', hx: .1, ar: [-.3, 0] }); pose(N, { face: 'sad', hx: .45, al: [-.2, 0], ar: [-.2, 0] });
     setLuck(M, lM, t, t < 46.9); setLuck(N, lN, t, t < 46.9);
-    const k = sm(t, 46.9, 47.2); bKnew.visible = t > 46.9 && t < 49.4; bKnew.position.set(gx - 0.9, 4.75 + .08 * Math.sin(t * 6), 0.3); bKnew.scale.set(2.3 * k, .99 * k, 1);
+    const k = sm(t, 46.9, 47.2); bKnew.visible = t > 46.9 && t < 49.4; bKnew.position.set(gx - 0.95, 4.3 + .06 * Math.sin(t * 6), 0.3); bKnew.scale.set(2.0 * k, .86 * k, 1);
   } else if (t < 54.674) {
     sky = 0x1c1d3c; fog = 0x1c1d3c; hemiI = .9; sunI = 1.4;
     place(M, gx, -1.2, 0, PI / 2, true); place(N, gx, 1.2, 0, -PI / 2, true);
@@ -461,12 +461,21 @@ function applyShot(t) {
   camera.lookAt(ox + lx, ly, lz);
   camera.updateMatrixWorld();
 }
+// Mia's face is only drawn on the front of her head: turn the head towards the camera (body keeps its pose) so her expression reads in profile shots
+function gazeAtCamera(c) {
+  if (!c.root.visible) return;
+  c.root.updateMatrixWorld(true);
+  const wp = new T.Vector3(); c.root.getWorldPosition(wp);
+  const target = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);      // world yaw that points her face at the lens
+  let d = target - c.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+  c.hd.rotation.y = clamp(d * .9, -1.35, 1.35);
+}
 window.renderFrame = async (t) => {
   t = Math.min(t, DUR - 1e-3);
   applyShot(t); world(t);
   scene.updateMatrixWorld(true);
   // re-evaluate hand-dependent props with fresh matrices
-  world(t); scene.updateMatrixWorld(true);
+  world(t); gazeAtCamera(M); scene.updateMatrixWorld(true);
   CAST.forEach(c => { const l = c.root.visible; });
   bGood.position.y += 0; flash.lookAt(camera.position);
   hud(t, kf(t, LUCK_N), kf(t, LUCK_M)); caption(t);
